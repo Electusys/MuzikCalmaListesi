@@ -25,25 +25,68 @@ public class DoublyLinkedList
     /// </summary>
     public void AddSong(string title, string artist)
     {
-        SongNode newNode = new SongNode(title, artist);
-
-        if (Head == null)
-        {
-            Head = newNode;
-            Tail = newNode;
-            Current = newNode;
-        }
-        else
-        {
-            // Eski son düğümün sağına bağla, sonra Tail'i yeni düğüme kaydır.
-            newNode.Prev = Tail;
-            Tail!.Next = newNode;
-            Tail = newNode;
-        }
-
-        Count++;
+        InsertAt(Count, title, artist);
     }
 
+    /// <summary>0 başa, Count sona ekler. Aralık dışındaki indeks listeyi değiştirmez.</summary>
+    public SongNode InsertAt(int index, string title, string artist)
+    {
+        if (index < 0 || index > Count)
+            throw new ArgumentOutOfRangeException(nameof(index));
+
+        SongNode? right = null;
+        if (index < Count)
+        {
+            right = Head;
+            for (int i = 0; i < index; i++)
+                right = right!.Next;
+        }
+
+        SongNode? left = right == null ? Tail : right.Prev;
+        var node = new SongNode(title, artist) { Prev = left, Next = right };
+        if (left == null) Head = node;
+        else left.Next = node;
+        if (right == null) Tail = node;
+        else right.Prev = node;
+        Current ??= node;
+        Count++;
+        return node;
+    }
+
+    public bool MoveUp(SongNode? node)
+    {
+        if (node?.Prev == null || !Contains(node)) return false;
+        SwapNeighbors(node.Prev, node);
+        return true;
+    }
+
+    public bool MoveDown(SongNode? node)
+    {
+        if (node?.Next == null || !Contains(node)) return false;
+        SwapNeighbors(node, node.Next);
+        return true;
+    }
+
+    private bool Contains(SongNode node)
+    {
+        for (var item = Head; item != null; item = item.Next)
+            if (item == node) return true;
+        return false;
+    }
+
+    private void SwapNeighbors(SongNode left, SongNode right)
+    {
+        var before = left.Prev;
+        var after = right.Next;
+        if (before == null) Head = right;
+        else before.Next = right;
+        if (after == null) Tail = left;
+        else after.Prev = left;
+        right.Prev = before;
+        right.Next = left;
+        left.Prev = right;
+        left.Next = after;
+    }
     /// <summary>
     /// Verilen düğümü listeden çıkarır. Baş, son ve ara silmede komşu bağları günceller.
     /// Silinen düğüm Current ise Current bir sonrakine, o yoksa bir öncekine alınır.
@@ -203,3 +246,4 @@ public class DoublyLinkedList
         Count--;
     }
 }
+

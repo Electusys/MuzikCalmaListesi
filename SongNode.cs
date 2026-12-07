@@ -9,6 +9,10 @@ public class SongNode
     public string Title { get; set; }
     public string Artist { get; set; }
 
+    public string Duration { get; set; } = "";
+    public string? FilePath { get; set; }
+    public string? AudioPath { get => FilePath; set => FilePath = value; }
+
     public SongNode? Next { get; set; }
     public SongNode? Prev { get; set; }
 
@@ -25,3 +29,5 @@ public class SongNode
         return Title + " - " + Artist;
     }
 }
+
+

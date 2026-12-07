@@ -21,16 +21,12 @@ Visual Studio kullanıyorsanız `MuzikCalmaListesi.slnx` dosyasını açıp çal
 
 ## Ekran
 
-Uygulama tek pencereden oluşur.
-
-- Üstteki etiket, o an çalan şarkıyı gösterir.
-- Şarkı adı ve sanatçı kutularına yazıp **Şarkı Ekle** ile listeye yeni şarkı eklenir. Yeni şarkı listenin sonuna gider.
-- Ortadaki liste, şarkıları baştan sona sırayla gösterir. Çalan şarkı seçili gelir.
-- **<< Önceki Şarkı** ve **Sonraki Şarkı >>** çalan şarkıyı komşu düğüme taşır.
-- **Seçili Şarkıyı Sil**, seçili düğümü listeden çıkarır.
-- Listeden bir satıra tıklamak, o şarkıyı çalan şarkı yapar.
-
-Uygulama açıldığında deneme için beş örnek şarkı eklenir. İlk şarkı seçili başlar.
+- Soldaki **Dosya Seç** düğmesiyle bir MP3 seçtiğinizde şarkı listenin sonuna eklenir. Başlık ve sanatçı dosya etiketlerinden okunur. Başlık eksikse dosya adı kullanılır. Süresi okunamayan dosyalar eklenmez.
+- Ortadaki tablodan bir şarkı seçip **Yukarı Taşı**, **Aşağı Taşı** veya **Listeden Sil** düğmesini kullanın. Taşınan şarkı seçili kalır.
+- Bir satıra çift tıklayın veya **Çal** düğmesini kullanın. Dosya yolu oturum boyunca saklanır.
+- Alt bardaki ilerleme çubuğuna tıklayarak veya tutamacı sürükleyerek şarkıda gezinin. Sağdaki hoparlörün yanındaki çubuk ses seviyesini ayarlar. Başlangıç seviyesi %80’dir.
+- Alt bardaki **Önceki** ve **Sonraki** komşu şarkıya geçer. **Duraklat** konumu korur, **Çal** devam eder ve **Durdur** başa döner.
+Uygulama, başlangıçta çalıştırılabilir dosyanın yanındaki Songs klasöründen MP3 dosyalarını listeye ekler. Projedeki Songs klasörüne eklediğiniz MP3 dosyaları derleme sırasında çıktı dizinine kopyalanır.
 
 ## Veri yapısı
 
@@ -47,6 +43,12 @@ Liste üç işaretçi tutar:
 ### Ekleme
 
 `AddSong` yeni düğümü `Tail` tarafına bağlar. Liste boşsa `Head`, `Tail` ve `Current` aynı düğümü gösterir.
+
+`InsertAt` indeksi 0 ile başlar. `InsertAt` yeni düğümü iki komşunun arasına bağlar ve gerektiğinde `Head` veya `Tail` işaretçisini günceller.
+
+### Sıra değiştirme
+
+`MoveUp` ve `MoveDown` bitişik iki düğümün bağlantılarını değiştirir. `Current` aynı düğümü göstermeye devam eder. İlgili yönde komşu yoksa işlem `false` döner.
 
 ### Silme
 
@@ -79,3 +81,6 @@ Liste üç işaretçi tutar:
 | `Program.cs` | Uygulamanın giriş noktası |
 
 Liste kutusu yalnızca ekranda gösterim içindir. Asıl sıra `Head` düğümünden başlayıp `Next` ile `Tail` düğümüne kadar yürüyerek kurulur.
+
+
+
