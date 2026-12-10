@@ -5,6 +5,7 @@ public partial class Form1 : Form
     private readonly DoublyLinkedList playlist = new();
     private Mp3Player? player;
     private bool paused;
+    private string? pendingFile;
     private readonly System.Windows.Forms.Timer progressTimer = new() { Interval = 100 };
     private SongNode? timelineTrack;
     private double position, totalSeconds;
@@ -21,7 +22,7 @@ public partial class Form1 : Form
         {
             foreach (string file in Directory.GetFiles(directory, "*.mp3").Order(StringComparer.OrdinalIgnoreCase))
             {
-                TryAddFile(file, out _);
+                TryAddFile(file, playlist.Count, out _);
             }
         }
         progressTimer.Tick += (_, _) => RunMedia(AdvanceTimeline);
@@ -42,7 +43,7 @@ public partial class Form1 : Form
         RefreshPlaylist(playlist.Current);
     }
 
-    private bool TryAddFile(string path, out SongNode? node)
+    private bool TryAddFile(string path, int index, out SongNode? node)
     {
         node = null;
         try
@@ -52,7 +53,7 @@ public partial class Form1 : Form
             if (!double.IsFinite(duration) || duration <= 0) return false;
             string title = audio.Title;
             string artist = audio.Artist;
-            node = playlist.InsertAt(playlist.Count,
+            node = playlist.InsertAt(index,
                 title.Length > 0 ? title : Path.GetFileNameWithoutExtension(path),
                 artist.Length > 0 ? artist : "-");
             node.FilePath = path;
@@ -69,8 +70,26 @@ public partial class Form1 : Form
     {
         using var dialog = new OpenFileDialog { Filter = "MP3 dosyaları|*.mp3", Title = "Şarkı dosyasını seçin" };
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
-        if (TryAddFile(dialog.FileName, out var node))
+        pendingFile = dialog.FileName;
+        fileLabel.Text = Path.GetFileName(pendingFile);
+        UpdateControls();
+    }
+
+    private void AddPendingFile(bool afterSelection)
+    {
+        if (pendingFile == null) return;
+        int index = playlist.Count;
+        if (afterSelection)
+        {
+            if (grid.CurrentRow is not { Tag: SongNode } row) return;
+            index = row.Index + 1;
+        }
+        if (TryAddFile(pendingFile, index, out var node))
+        {
+            pendingFile = null;
+            fileLabel.Text = "";
             RefreshPlaylist(node);
+        }
         else
             MessageBox.Show(this, "Ses dosyası okunamadı veya süresi belirlenemedi.", "Şarkı eklenemedi",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -242,6 +261,8 @@ public partial class Form1 : Form
         }
         DisplayTimeline();
         countLabel.Text = $"Çalma listesi   ·   {playlist.Count} şarkı";
+        add.Enabled = pendingFile != null;
+        insert.Enabled = pendingFile != null && Selected != null;
         up.Enabled = Selected?.Prev != null;
         down.Enabled = Selected?.Next != null;
         remove.Enabled = Selected != null;

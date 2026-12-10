@@ -21,7 +21,7 @@ Visual Studio kullanıyorsanız `MuzikCalmaListesi.slnx` dosyasını açıp çal
 
 ## Ekran
 
-- Soldaki **Dosya Seç** düğmesiyle bir MP3 seçtiğinizde şarkı listenin sonuna eklenir. Başlık ve sanatçı dosya etiketlerinden okunur. Başlık eksikse dosya adı kullanılır. Süresi okunamayan dosyalar eklenmez.
+- **Dosya Seç** ile bir MP3 seçin. **Ekle** şarkıyı listenin sonuna ekler. Araya yerleştirmek için tablodan bir şarkı seçip **Araya Ekle** düğmesine basın. Yeni şarkı seçili satırın hemen altına eklenir. Başlık ve sanatçı dosya etiketlerinden okunur. Başlık eksikse dosya adı kullanılır. Süresi okunamayan dosyalar eklenmez.
 - Ortadaki tablodan bir şarkı seçip **Yukarı Taşı**, **Aşağı Taşı** veya **Listeden Sil** düğmesini kullanın. Taşınan şarkı seçili kalır.
 - Bir satıra çift tıklayın veya **Çal** düğmesini kullanın. Dosya yolu oturum boyunca saklanır.
 - Alt bardaki ilerleme çubuğuna tıklayarak veya tutamacı sürükleyerek şarkıda gezinin. Sağdaki hoparlörün yanındaki çubuk ses seviyesini ayarlar. Başlangıç seviyesi %80’dir.

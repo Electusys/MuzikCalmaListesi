@@ -18,7 +18,8 @@ partial class Form1
     private static Label TimeLabel() => new() { AutoSize = true, Anchor = AnchorStyles.None,
         ForeColor = Muted, Font = new Font("Segoe UI", 9), Text = "00:00" };
 
-    private RoundedButton stop = null!;
+    private RoundedButton stop = null!, add = null!, insert = null!;
+    private Label fileLabel = null!;
     private Label countLabel = null!, currentTitle = null!, currentDetail = null!;
 
     private static Label Caption(string text, float size, Color color, bool bold = false) => new()
@@ -86,7 +87,16 @@ partial class Form1
         layout.Controls.Add(heading, 1, 0);
         layout.SetColumnSpan(heading, 2);
         var editor = Sidebar("Şarkı ekle", 11);
-        editor.Controls.Add(ActionButton("Dosya Seç", Green, (_, _) => ChooseFile()));
+        editor.Controls.Add(ActionButton("Dosya Seç", Passive, (_, _) => ChooseFile()));
+        fileLabel = Caption("", 9, Muted);
+        fileLabel.AutoSize = false;
+        fileLabel.AutoEllipsis = true;
+        fileLabel.Size = new Size(165, 22);
+        editor.Controls.Add(fileLabel);
+        add = ActionButton("Ekle", Green, (_, _) => AddPendingFile(afterSelection: false));
+        insert = ActionButton("Araya Ekle", Passive, (_, _) => AddPendingFile(afterSelection: true));
+        editor.Controls.Add(add);
+        editor.Controls.Add(insert);
         layout.Controls.Add(Card(editor, Padding.Empty), 0, 1);
 
         var center = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 1, BackColor = Surface,
